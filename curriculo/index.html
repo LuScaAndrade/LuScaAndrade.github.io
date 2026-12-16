@@ -33,30 +33,30 @@
     .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
 
     /* Cabeçalho: nome, cargo e contatos numa faixa */
-    header { padding-bottom: 12px; }
+    header { padding-bottom: 10px; }
     h1 { font-family: "Martian Mono", monospace; font-weight: 700; font-size: 21pt; line-height: 1.1; letter-spacing: -0.04em; }
     .role { margin-top: 4px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 9.6pt; color: var(--acc); }
     .contacts { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px 14px; font-family: "IBM Plex Mono", monospace; font-size: 8.3pt; color: var(--com); }
     .contacts a { color: var(--ink); }
 
-    /* Seções: rótulo à esquerda, conteúdo à direita, sempre alinhados */
-    section { display: grid; grid-template-columns: 27mm 1fr; column-gap: 5mm; padding: 10px 0; border-top: 0.75pt solid var(--rule); }
-    h2 { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 8.6pt; color: var(--acc); padding-top: 1px; }
+    /* Seções: título acima do conteúdo, numa coluna só (leitura linear para ATS) */
+    section { padding: 7px 0 7px; border-top: 0.75pt solid var(--rule); }
+    h2 { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 8.6pt; color: var(--acc); margin-bottom: 3px; }
 
     .item + .item { margin-top: 8px; }
     .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     h3 { font-size: 9.8pt; font-weight: 600; }
     h3 .at { font-weight: 400; color: var(--com); }
-    .meta { font-family: "IBM Plex Mono", monospace; font-size: 8.2pt; color: var(--com); white-space: nowrap; }
+    .meta { font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 8.2pt; color: var(--com); white-space: nowrap; }
     .dash { margin-top: 3px; }
     .dash li { position: relative; padding-left: 11px; }
     .dash li + li { margin-top: 2px; }
     .dash li::before { content: "–"; position: absolute; left: 0; color: var(--com); }
     .tech { margin-top: 1px; font-family: "IBM Plex Mono", monospace; font-size: 8.1pt; color: var(--com); }
 
-    .rows > div { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; }
-    .rows > div + div { margin-top: 2px; }
-    .rows dt { font-family: "IBM Plex Mono", monospace; font-size: 8.4pt; color: var(--com); padding-top: 0.5px; }
+    .lines li + li { margin-top: 2px; }
+    .lines b { font-weight: 600; }
+    .edu p + p { margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -74,31 +74,25 @@
     </header>
 
     <section>
-      <h2>resumo</h2>
+      <h2>Resumo</h2>
       <p>Desenvolvedor back-end focado em integração de dados, automação de processos e APIs, com Java/Spring Boot, TypeScript e bancos SQL e NoSQL. Uso agentes de IA para acelerar entregas, sempre com revisão humana.</p>
     </section>
 
     <section>
-      <h2>experiência</h2>
+      <h2>Experiência Profissional</h2>
       <div>
         <div class="item">
-          <div class="head">
-            <h3>Desenvolvedor Back-End <span class="at">· Zahi Solution</span></h3>
-            <span class="meta">02/2026 — atual</span>
-          </div>
+          <h3>Desenvolvedor Back-End <span class="at">· Zahi Solution ·</span> <span class="meta">02/2026 — atual</span></h3>
           <ul class="dash">
             <li>Esteira de agentes de IA que executa ordens de serviço em homologação, com revisão humana: dashboards de 5 dias, em média, para 1 a 2 dias; relatórios de um dia inteiro para cerca de 30 minutos.</li>
-            <li>Integração de dados e consultas SQL complexas de folha (agregações, 13º salário) no ERP Benner WES/RH, para vários clientes.</li>
+            <li>SQL complexo de folha (agregações, 13º salário) e integração de dados no ERP Benner WES/RH, em vários clientes.</li>
             <li>Relatórios Stimulsoft e macros VBScript de folha de pagamento, incluindo a geração de arquivos CNAB 240.</li>
             <li>Automação em Python que importa dados históricos direto no SQL Server, para qualquer período, eliminando um processo manual.</li>
             <li>Ferramenta em TypeScript/Playwright que audita instâncias Benner e compara as customizações entre clientes.</li>
           </ul>
         </div>
         <div class="item">
-          <div class="head">
-            <h3>Analista de Sistemas Júnior <span class="at">· Grupo Voetur / VTCLog</span></h3>
-            <span class="meta">02/2025 — 02/2026</span>
-          </div>
+          <h3>Analista de Sistemas Júnior <span class="at">· Grupo Voetur / VTCLog ·</span> <span class="meta">02/2025 — 02/2026</span></h3>
           <ul class="dash">
             <li>APIs REST para persistência e gestão de dados em sistemas legados.</li>
             <li>Validação e normalização de payloads JSON/XML, com menor latência no acesso ao banco.</li>
@@ -109,37 +103,25 @@
     </section>
 
     <section>
-      <h2>projetos</h2>
+      <h2>Projetos</h2>
       <div>
         <div class="item">
-          <div class="head">
-            <h3>ZappexAgenda</h3>
-            <span class="meta">SaaS · em desenvolvimento</span>
-          </div>
+          <h3>ZappexAgenda <span class="at">· SaaS · em desenvolvimento</span></h3>
           <p>Agendamento pelo WhatsApp para pequenos negócios; multi-tenant com Row-Level Security.</p>
           <p class="tech">TypeScript · AdonisJS · PostgreSQL · Redis · N8N · Evolution API</p>
         </div>
         <div class="item">
-          <div class="head">
-            <h3>Campo360</h3>
-            <span class="meta">TCC</span>
-          </div>
+          <h3>Campo360 <span class="at">· TCC</span></h3>
           <p>Gestão rural para pequenos produtores: API em AdonisJS e app mobile em React Native.</p>
           <p class="tech">TypeScript · AdonisJS · PostgreSQL · Redis · React Native</p>
         </div>
         <div class="item">
-          <div class="head">
-            <h3>Checkerly</h3>
-            <span class="meta">código aberto</span>
-          </div>
+          <h3>Checkerly <span class="at">· código aberto</span></h3>
           <p>Presença em eventos por QR Code e emissão automática de certificados em PDF.</p>
           <p class="tech">Java · Spring Boot · MongoDB · React · JWT</p>
         </div>
         <div class="item">
-          <div class="head">
-            <h3>Sites e automações</h3>
-            <span class="meta">freelance</span>
-          </div>
+          <h3>Sites e automações <span class="at">· freelance</span></h3>
           <p>Landing pages em Next.js e Tailwind, com formulários e webhooks para o Google Sheets.</p>
           <p class="tech">Next.js · TypeScript · Tailwind · Resend</p>
         </div>
@@ -147,23 +129,27 @@
     </section>
 
     <section>
-      <h2>stack</h2>
-      <dl class="rows">
-          <div><dt>backend</dt><dd>Java, Spring Boot, TypeScript, AdonisJS, APIs REST</dd></div>
-          <div><dt>dados</dt><dd>SQL Server, PostgreSQL, MongoDB, Redis</dd></div>
-          <div><dt>automação e IA</dt><dd>Python, Playwright, N8N, VBScript, Claude Code, MCP</dd></div>
-          <div><dt>web</dt><dd>Next.js, React, React Native, Tailwind</dd></div>
-          <div><dt>ferramentas</dt><dd>Git, Docker, ERP Benner, Stimulsoft, Evolution API</dd></div>
-      </dl>
+      <h2>Habilidades</h2>
+      <ul class="lines">
+        <li><b>Back-end:</b> Java, Spring Boot, TypeScript, AdonisJS, APIs REST</li>
+        <li><b>Bancos de dados:</b> SQL Server, PostgreSQL, MongoDB, Redis</li>
+        <li><b>Automação e IA:</b> Python, Playwright, N8N, VBScript, Claude Code, MCP</li>
+        <li><b>Web:</b> Next.js, React, React Native, Tailwind</li>
+        <li><b>Ferramentas:</b> Git, Docker, ERP Benner, Stimulsoft, Evolution API</li>
+      </ul>
     </section>
 
     <section>
-      <h2>formação</h2>
-      <dl class="rows">
-          <div><dt>pós-graduação</dt><dd>Java Applied Engineering (Java Elite) · UniPDS · em andamento</dd></div>
-          <div><dt>graduação</dt><dd>Análise e Desenvolvimento de Sistemas · UNICEPLAC</dd></div>
-          <div><dt>idiomas</dt><dd>Português nativo · Inglês avançado</dd></div>
-      </dl>
+      <h2>Formação Acadêmica</h2>
+      <div class="edu">
+        <p>Pós-graduação em Java Applied Engineering (Java Elite) · UniPDS · em andamento</p>
+        <p>Graduação em Análise e Desenvolvimento de Sistemas · UNICEPLAC · concluída em 2026</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <p>Português nativo · Inglês avançado</p>
     </section>
   </div>
 </body>

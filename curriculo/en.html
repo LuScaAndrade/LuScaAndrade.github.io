@@ -33,30 +33,30 @@
     .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
 
     /* Cabeçalho: nome, cargo e contatos numa faixa */
-    header { padding-bottom: 12px; }
+    header { padding-bottom: 10px; }
     h1 { font-family: "Martian Mono", monospace; font-weight: 700; font-size: 21pt; line-height: 1.1; letter-spacing: -0.04em; }
     .role { margin-top: 4px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 9.6pt; color: var(--acc); }
     .contacts { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px 14px; font-family: "IBM Plex Mono", monospace; font-size: 8.3pt; color: var(--com); }
     .contacts a { color: var(--ink); }
 
-    /* Seções: rótulo à esquerda, conteúdo à direita, sempre alinhados */
-    section { display: grid; grid-template-columns: 27mm 1fr; column-gap: 5mm; padding: 10px 0; border-top: 0.75pt solid var(--rule); }
-    h2 { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 8.6pt; color: var(--acc); padding-top: 1px; }
+    /* Seções: título acima do conteúdo, numa coluna só (leitura linear para ATS) */
+    section { padding: 7px 0 7px; border-top: 0.75pt solid var(--rule); }
+    h2 { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 8.6pt; color: var(--acc); margin-bottom: 3px; }
 
     .item + .item { margin-top: 8px; }
     .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     h3 { font-size: 9.8pt; font-weight: 600; }
     h3 .at { font-weight: 400; color: var(--com); }
-    .meta { font-family: "IBM Plex Mono", monospace; font-size: 8.2pt; color: var(--com); white-space: nowrap; }
+    .meta { font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 8.2pt; color: var(--com); white-space: nowrap; }
     .dash { margin-top: 3px; }
     .dash li { position: relative; padding-left: 11px; }
     .dash li + li { margin-top: 2px; }
     .dash li::before { content: "–"; position: absolute; left: 0; color: var(--com); }
     .tech { margin-top: 1px; font-family: "IBM Plex Mono", monospace; font-size: 8.1pt; color: var(--com); }
 
-    .rows > div { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; }
-    .rows > div + div { margin-top: 2px; }
-    .rows dt { font-family: "IBM Plex Mono", monospace; font-size: 8.4pt; color: var(--com); padding-top: 0.5px; }
+    .lines li + li { margin-top: 2px; }
+    .lines b { font-weight: 600; }
+    .edu p + p { margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -74,18 +74,15 @@
     </header>
 
     <section>
-      <h2>summary</h2>
+      <h2>Summary</h2>
       <p>Back-end developer focused on data integration, process automation and APIs, with Java/Spring Boot, TypeScript and SQL and NoSQL databases. I use AI agents to speed up delivery, always with human review.</p>
     </section>
 
     <section>
-      <h2>experience</h2>
+      <h2>Experience</h2>
       <div>
         <div class="item">
-          <div class="head">
-            <h3>Back-End Developer <span class="at">· Zahi Solution</span></h3>
-            <span class="meta">02/2026 — present</span>
-          </div>
+          <h3>Back-End Developer <span class="at">· Zahi Solution ·</span> <span class="meta">02/2026 — present</span></h3>
           <ul class="dash">
             <li>AI agent pipeline that carries out work orders in staging, with human review: dashboards from 5 days on average to 1–2 days; reports from a full day to about 30 minutes.</li>
             <li>Data integration and complex payroll SQL (aggregations, 13th salary) on the Benner WES/RH ERP for multiple clients.</li>
@@ -95,10 +92,7 @@
           </ul>
         </div>
         <div class="item">
-          <div class="head">
-            <h3>Junior Systems Analyst <span class="at">· Grupo Voetur / VTCLog</span></h3>
-            <span class="meta">02/2025 — 02/2026</span>
-          </div>
+          <h3>Junior Systems Analyst <span class="at">· Grupo Voetur / VTCLog ·</span> <span class="meta">02/2025 — 02/2026</span></h3>
           <ul class="dash">
             <li>REST APIs for data persistence and management in legacy systems.</li>
             <li>JSON/XML payload validation and normalization, with lower database latency.</li>
@@ -109,37 +103,25 @@
     </section>
 
     <section>
-      <h2>projects</h2>
+      <h2>Projects</h2>
       <div>
         <div class="item">
-          <div class="head">
-            <h3>ZappexAgenda</h3>
-            <span class="meta">SaaS · in development</span>
-          </div>
+          <h3>ZappexAgenda <span class="at">· SaaS · in development</span></h3>
           <p>Automated WhatsApp scheduling for small businesses; multi-tenant with Row-Level Security.</p>
           <p class="tech">TypeScript · AdonisJS · PostgreSQL · Redis · N8N · Evolution API</p>
         </div>
         <div class="item">
-          <div class="head">
-            <h3>Campo360</h3>
-            <span class="meta">capstone</span>
-          </div>
+          <h3>Campo360 <span class="at">· capstone</span></h3>
           <p>Farm management for small producers: AdonisJS API and a React Native mobile app.</p>
           <p class="tech">TypeScript · AdonisJS · PostgreSQL · Redis · React Native</p>
         </div>
         <div class="item">
-          <div class="head">
-            <h3>Checkerly</h3>
-            <span class="meta">open source</span>
-          </div>
+          <h3>Checkerly <span class="at">· open source</span></h3>
           <p>Event check-in via QR code with automatic PDF certificates.</p>
           <p class="tech">Java · Spring Boot · MongoDB · React · JWT</p>
         </div>
         <div class="item">
-          <div class="head">
-            <h3>Websites and automations</h3>
-            <span class="meta">freelance</span>
-          </div>
+          <h3>Websites and automations <span class="at">· freelance</span></h3>
           <p>Landing pages in Next.js and Tailwind, with forms and webhooks to Google Sheets.</p>
           <p class="tech">Next.js · TypeScript · Tailwind · Resend</p>
         </div>
@@ -147,23 +129,27 @@
     </section>
 
     <section>
-      <h2>stack</h2>
-      <dl class="rows">
-          <div><dt>backend</dt><dd>Java, Spring Boot, TypeScript, AdonisJS, REST APIs</dd></div>
-          <div><dt>data</dt><dd>SQL Server, PostgreSQL, MongoDB, Redis</dd></div>
-          <div><dt>automation & AI</dt><dd>Python, Playwright, N8N, VBScript, Claude Code, MCP</dd></div>
-          <div><dt>web</dt><dd>Next.js, React, React Native, Tailwind</dd></div>
-          <div><dt>tools</dt><dd>Git, Docker, ERP Benner, Stimulsoft, Evolution API</dd></div>
-      </dl>
+      <h2>Skills</h2>
+      <ul class="lines">
+        <li><b>Back-end:</b> Java, Spring Boot, TypeScript, AdonisJS, REST APIs</li>
+        <li><b>Databases:</b> SQL Server, PostgreSQL, MongoDB, Redis</li>
+        <li><b>Automation & AI:</b> Python, Playwright, N8N, VBScript, Claude Code, MCP</li>
+        <li><b>Web:</b> Next.js, React, React Native, Tailwind</li>
+        <li><b>Tools:</b> Git, Docker, ERP Benner, Stimulsoft, Evolution API</li>
+      </ul>
     </section>
 
     <section>
-      <h2>education</h2>
-      <dl class="rows">
-          <div><dt>postgraduate</dt><dd>Java Applied Engineering (Java Elite) · UniPDS · in progress</dd></div>
-          <div><dt>degree</dt><dd>Systems Analysis and Development · UNICEPLAC</dd></div>
-          <div><dt>languages</dt><dd>Portuguese (native) · English (advanced)</dd></div>
-      </dl>
+      <h2>Education</h2>
+      <div class="edu">
+        <p>Postgraduate in Java Applied Engineering (Java Elite) · UniPDS · in progress</p>
+        <p>Degree in Systems Analysis and Development · UNICEPLAC · completed 2026</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>Portuguese (native) · English (advanced)</p>
     </section>
   </div>
 </body>
