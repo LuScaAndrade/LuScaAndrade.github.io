@@ -31,7 +31,7 @@
   // ---------- Textos da interface ----------
   const T = {
     pt: {
-      title: "Lucas Andrade Vitorino | Desenvolvedor Back-End",
+      title: "Lucas Andrade Vitorino - Desenvolvedor Back-End",
       langAria: "Mudar idioma para inglês",
       toSite: "modo site",
       toTerminal: ">_ terminal",
@@ -84,7 +84,7 @@
       scrollHint: "↓ role para continuar",
     },
     en: {
-      title: "Lucas Andrade Vitorino | Back-End Developer",
+      title: "Lucas Andrade Vitorino - Back-End Developer",
       langAria: "Mudar idioma para português",
       toSite: "site view",
       toTerminal: ">_ terminal",
@@ -221,7 +221,11 @@
     contato: () => section("contato"),
     tudo: () => {
       const f = document.createDocumentFragment();
-      ["whoami", ...ORDER].forEach((n) => f.appendChild(section(n)));
+      ["whoami", ...ORDER].forEach((n) => {
+        const sec = section(n);
+        sec.classList.add("full"); // no currículo completo, os projetos já vêm abertos
+        f.appendChild(sec);
+      });
       return f;
     },
     curriculo: () => downloadCv(),
@@ -245,8 +249,13 @@
       setTimeout(() => setMode("site"), reduce ? 0 : 450);
       return html(`<p class="c-com">${t().opening}</p>`);
     },
-    ls: () =>
-      html(`<p>${ORDER.map((c) => runLink(c)).join("&nbsp;&nbsp; ")}</p>`),
+    ls: (args) => {
+      const dir = args.replace(/^\.?\//, "").replace(/\/$/, "");
+      if (dir === "projetos" || dir === "projects") {
+        return html(`<p>${projectList().map((p) => projLink(p.folder)).join("&nbsp;&nbsp; ")}</p>`);
+      }
+      return html(`<p>${ORDER.map((c) => runLink(c)).join("&nbsp;&nbsp; ")}</p>`);
+    },
     email: () => {
       copy("Lucasavitorino1@gmail.com");
       return html(`<p><a href="mailto:Lucasavitorino1@gmail.com">Lucasavitorino1@gmail.com</a> <span class="c-com">${t().copiedMail}</span></p>`);
@@ -285,6 +294,29 @@
 
   function normalize(s) {
     return s.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+  }
+
+  // ---------- Projetos: lista curta + detalhes sob demanda ----------
+  function projectList() {
+    return [...sections[lang].projetos.querySelectorAll(".proj")].map((art) => ({
+      key: art.dataset.proj,
+      folder: art.querySelector(".c-str").textContent.replace(/\/$/, ""),
+      art,
+    }));
+  }
+  const projDir = () => (lang === "en" ? "projects" : "projetos");
+  const projLink = (folder) =>
+    `<button type="button" class="run" data-run="cat ${projDir()}/${escapeHtml(folder)}">${escapeHtml(folder)}/</button>`;
+
+  function projectDetail(name) {
+    const n = normalize(name);
+    const p = projectList().find((x) => x.folder === n || x.key === n);
+    if (!p) return null;
+    const out = document.createElement("div");
+    out.className = "out full";
+    out.innerHTML = `<h2 class="h"><span class="c-com">#</span> ${projDir()}/${escapeHtml(p.folder)}/README.md</h2>`;
+    out.appendChild(p.art.cloneNode(true));
+    return out;
   }
 
   function downloadCv() {
@@ -339,11 +371,15 @@
 
     let out;
     if (name === "cat") {
-      const file = args.replace(/^\.?\//, "").replace(/\.(txt|json|log)$/, "").replace(/\/$/, "");
+      const parts = args.replace(/^\.?\//, "").split("/").filter(Boolean);
+      const file = (parts[0] || "").replace(/\.(txt|json|log)$/, "");
       const target = catFiles[file];
-      out = target
-        ? section(target)
-        : html(`<p class="c-err">${escapeHtml(t().catNotFound(args))}</p><p class="c-com">${t().tryLs(runLink)}</p>`);
+      if ((file === "projetos" || file === "projects") && parts[1]) {
+        out = projectDetail(parts[1].replace(/\.md$/, ""));
+      } else if (target) {
+        out = section(target);
+      }
+      if (!out) out = html(`<p class="c-err">${escapeHtml(t().catNotFound(args))}</p><p class="c-com">${t().tryLs(runLink)}</p>`);
     } else if (commands[name]) {
       out = commands[name](args);
     } else {
@@ -444,7 +480,7 @@
   // ============================================================
   // Modo site: página com rolagem, texto digitado ao aparecer
   // ============================================================
-  const BLOCKS = "h1, h2, h3, p, li, dt, dd, .tag, .mini, .jl, pre";
+  const BLOCKS = "h1, h2, h3, p, li, dt, dd, .tag, .mini, .more-btn, .jl, pre";
   const makeCaret = () => {
     const c = document.createElement("span");
     c.className = "tw-caret";
@@ -542,6 +578,7 @@
       const text = node.nodeValue;
       const inPre = !!node.parentElement.closest("pre");
       if (!text.trim() && !inPre) return;
+      if (node.parentElement.closest(".more")) return; // detalhes fechados não são digitados
       const done = document.createElement("span");
       done.className = "tw-d";
       const rest = document.createElement("span");
@@ -727,6 +764,19 @@
       else if (a === "site") setMode("site");
       else if (a === "terminal") setMode("terminal");
       else if (a === "cv") startDownload();
+      return;
+    }
+
+    const more = e.target.closest(".more-btn[data-proj]");
+    if (more) {
+      const art = more.closest(".proj");
+      if (mode === "terminal" && more.closest("#log")) {
+        const folder = art.querySelector(".c-str").textContent.replace(/\/$/, "").replace(/<[^>]*>/g, "");
+        typeAndRun(`cat ${projDir()}/${folder}`);
+      } else {
+        const open = art.classList.toggle("open");
+        more.setAttribute("aria-expanded", String(open));
+      }
       return;
     }
 

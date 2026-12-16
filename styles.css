@@ -226,6 +226,33 @@ html[data-lang="en"] .lang-btn [data-l="en"] { color: var(--ink); font-weight: 6
 
 .bar { white-space: pre; }
 
+/* projetos: grupos, status e detalhes sob demanda */
+.grp { margin-top: 22px; }
+.out .grp + .item { margin-top: 8px; }
+.tag-on { color: var(--path); border-color: color-mix(in srgb, var(--path) 45%, transparent); }
+.tag-dev { color: var(--str); border-color: color-mix(in srgb, var(--str) 45%, transparent); }
+.proj .more { display: none; margin-top: 10px; }
+.proj .more > div + div { margin-top: 6px; }
+html:not(.js) .proj .more,
+.full .proj .more,
+.proj.open .more { display: block; }
+.proj.open .more { animation: more-in 0.25s ease; }
+@keyframes more-in { from { opacity: 0; transform: translateY(-4px); } }
+.more-btn {
+  font: inherit;
+  color: var(--user);
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  margin-top: 6px;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.more-btn::before { content: "+ "; text-decoration: none; display: inline-block; white-space: pre; }
+.proj.open .more-btn::before { content: "− "; }
+.full .more-btn { display: none; }
+
 /* lista do "ajuda" */
 .help > div { display: grid; grid-template-columns: 14ch minmax(0, 1fr); gap: 8px; }
 .help .c-com { font-style: italic; }
@@ -502,6 +529,7 @@ html.scrolled .scroll-hint { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
   .tw-caret::after { animation: none; }
+  .proj.open .more { animation: none; }
 }
 
 html:not(.js) body { height: auto; justify-content: flex-start; }

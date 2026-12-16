@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#eceee9" />
-  <meta name="description" content="Lucas Andrade Vitorino — Desenvolvedor back-end em Brasília. Integração de dados, automação de processos e APIs com Java/Spring Boot, TypeScript e SQL." />
+  <meta name="description" content="Lucas Andrade Vitorino - Desenvolvedor back-end em Brasília. Integração de dados, automação de processos e APIs com Java/Spring Boot, TypeScript e SQL." />
   <meta name="author" content="Lucas Andrade Vitorino" />
-  <meta property="og:title" content="Lucas Andrade Vitorino | Back-End Developer" />
+  <meta property="og:title" content="Lucas Andrade Vitorino - Back-End Developer" />
   <meta property="og:description" content="Integração de dados, automação de processos e APIs que aguentam produção." />
   <meta property="og:type" content="website" />
-  <title>Lucas Andrade Vitorino | Back-End Developer</title>
+  <title>Lucas Andrade Vitorino - Back-End Developer</title>
   <script>
     (function (r) {
       r.classList.add("js");
@@ -86,25 +86,81 @@
 
         <section data-cmd="projetos" data-lang="pt" class="out">
           <h2 class="h"><span class="c-com">#</span> projetos/</h2>
-          <article class="item">
-            <h3><span class="c-str">zappexagenda/</span> <span class="tag">SaaS</span></h3>
-            <p>Agendamento automático pelo WhatsApp para pequenos negócios, como clínicas, barbearias e pet shops. Arquitetura multi-tenant com isolamento por Row-Level Security no PostgreSQL.</p>
-            <p class="c-com">TypeScript · AdonisJS · PostgreSQL · Redis · N8N · Evolution API</p>
+
+          <p class="grp c-com">// automação &amp; IA</p>
+          <article class="item proj" data-proj="esteira-de-agentes">
+            <h3><span class="c-str">esteira-de-agentes/</span> <span class="tag tag-on">em uso</span></h3>
+            <p>Esteira no estilo CI/CD em que agentes de IA executam ordens de serviço de relatórios e dashboards do ERP, com revisão humana antes da produção.</p>
+            <dl class="more kv">
+              <div><dt>problema</dt><dd>Ordens de serviço de relatórios e dashboards consumiam dias de trabalho manual e repetitivo.</dd></div>
+              <div><dt>solução</dt><dd>Os agentes leem a ordem de serviço, implementam no ambiente de homologação e geram um relatório com as mudanças e o tempo gasto. Eu reviso, e a produção só recebe a mudança com autorização.</dd></div>
+              <div><dt>resultado</dt><dd>Dashboard: de 5 dias, em média, para 1 a 2 dias. Relatório: de um dia inteiro para cerca de 30 minutos.</dd></div>
+              <div><dt>stack</dt><dd>Claude Code · Claude · MCP Playwright · Maestri</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="esteira-de-agentes">detalhes</button>
           </article>
-          <article class="item">
+          <article class="item proj" data-proj="openbot-ceo">
+            <h3><span class="c-str">openbot-ceo/</span> <span class="tag tag-on">em uso</span></h3>
+            <p>Agente "CEO" que orquestra meus outros agentes de IA: cria e avalia novos bots e mede o retorno de cada um.</p>
+            <dl class="more kv">
+              <div><dt>problema</dt><dd>Com vários agentes para tarefas diferentes, ficava difícil saber quais compensavam.</dd></div>
+              <div><dt>solução</dt><dd>Um agente orquestrador que coordena os demais, cria e avalia novos bots e mede economia de tokens, desempenho e retorno de cada um.</dd></div>
+              <div><dt>stack</dt><dd>OpenBot · Claude</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="openbot-ceo">detalhes</button>
+          </article>
+          <article class="item proj" data-proj="benner-auditor">
+            <h3><span class="c-str">benner-auditor/</span> <span class="tag tag-on">em uso</span></h3>
+            <p>Ferramenta interna que audita automaticamente as customizações do ERP Benner em vários ambientes e compara versões entre execuções.</p>
+            <dl class="more kv">
+              <div><dt>problema</dt><dd>Saber o que mudou nas customizações de cada ambiente exigia conferência manual, tela por tela.</dd></div>
+              <div><dt>solução</dt><dd>Entra nos ambientes, extrai tabelas, relatórios, páginas e macros, guarda cada auditoria em pastas versionadas por data e gera o diff entre execuções. Inclui extração paginada de XML e decodificação de campos em hexadecimal (UTF-16LE).</dd></div>
+              <div><dt>stack</dt><dd>TypeScript · Playwright · Node.js</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="benner-auditor">detalhes</button>
+          </article>
+
+          <p class="grp c-com">// produtos &amp; sistemas</p>
+          <article class="item proj" data-proj="zappexagenda">
+            <h3><span class="c-str">zappexagenda/</span> <span class="tag tag-dev">em desenvolvimento</span> <span class="tag">SaaS</span></h3>
+            <p>Agendamento automático pelo WhatsApp para pequenos negócios, como clínicas, barbearias e pet shops.</p>
+            <dl class="more kv">
+              <div><dt>problema</dt><dd>Pequenos negócios perdem tempo e clientes marcando horários manualmente pelo WhatsApp.</dd></div>
+              <div><dt>solução</dt><dd>Atendimento automatizado no WhatsApp que consulta horários e agenda sozinho. Arquitetura multi-tenant, com os dados de cada negócio isolados por Row-Level Security no PostgreSQL.</dd></div>
+              <div><dt>stack</dt><dd>TypeScript · AdonisJS · PostgreSQL · Redis · N8N · Evolution API</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="zappexagenda">detalhes</button>
+          </article>
+          <article class="item proj" data-proj="campo360">
             <h3><span class="c-str">campo360/</span> <span class="tag">TCC</span></h3>
-            <p>Gestão rural para pequenos produtores, com backend em AdonisJS v6 e aplicativo mobile em React Native/Expo.</p>
-            <p class="c-com">TypeScript · AdonisJS · PostgreSQL · Redis · React Native</p>
+            <p>Gestão rural para pequenos produtores, com backend e aplicativo mobile.</p>
+            <dl class="more kv">
+              <div><dt>solução</dt><dd>API em AdonisJS v6 e aplicativo mobile em React Native/Expo.</dd></div>
+              <div><dt>stack</dt><dd>TypeScript · AdonisJS · PostgreSQL · Redis · React Native</dd></div>
+              <div><dt>código</dt><dd><a href="https://github.com/Campo360/campo360-back_end" target="_blank" rel="noopener">Campo360/campo360-back_end</a><br /><a href="https://github.com/Campo360/campo360-front" target="_blank" rel="noopener">Campo360/campo360-front</a></dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="campo360">detalhes</button>
           </article>
-          <article class="item">
-            <h3><span class="c-str">checkerly/</span> <span class="tag">Eventos</span></h3>
-            <p>Registro de presença em eventos por QR Code, gestão de participantes e emissão automática de certificados em PDF.</p>
-            <p class="c-com">Java · Spring Boot · MongoDB · React · JWT</p>
+          <article class="item proj" data-proj="checkerly">
+            <h3><span class="c-str">checkerly/</span> <span class="tag">código aberto</span></h3>
+            <p>Registro de presença em eventos por QR Code, com gestão de participantes e certificados em PDF.</p>
+            <dl class="more kv">
+              <div><dt>solução</dt><dd>Check-in por QR Code, gestão de participantes e emissão automática de certificados em PDF, com autenticação JWT.</dd></div>
+              <div><dt>stack</dt><dd>Java · Spring Boot · MongoDB · React · JWT</dd></div>
+              <div><dt>código</dt><dd><a href="https://github.com/LuScaAndrade/Checkerly-Back" target="_blank" rel="noopener">LuScaAndrade/Checkerly-Back</a><br /><a href="https://github.com/Pedro-Andre/Checkerly-FrontEnd" target="_blank" rel="noopener">Pedro-Andre/Checkerly-FrontEnd</a></dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="checkerly">detalhes</button>
           </article>
-          <article class="item">
-            <h3><span class="c-str">freelance/</span> <span class="tag">Clientes</span></h3>
-            <p>Landing pages em Next.js e Tailwind, formulários integrados com Resend e webhooks enviando dados para o Google Sheets.</p>
-            <p class="c-com">Next.js · TypeScript · Tailwind · Resend</p>
+
+          <p class="grp c-com">// freelance</p>
+          <article class="item proj" data-proj="freelance">
+            <h3><span class="c-str">freelance/</span> <span class="tag">clientes</span></h3>
+            <p>Sites e automações para clientes.</p>
+            <dl class="more kv">
+              <div><dt>solução</dt><dd>Landing pages em Next.js e Tailwind, formulários integrados com Resend e webhooks enviando dados para o Google Sheets.</dd></div>
+              <div><dt>stack</dt><dd>Next.js · TypeScript · Tailwind · Resend</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="freelance">detalhes</button>
           </article>
         </section>
 
@@ -166,25 +222,81 @@
 
         <section data-cmd="projetos" data-lang="en" class="out" lang="en">
           <h2 class="h"><span class="c-com">#</span> projects/</h2>
-          <article class="item">
-            <h3><span class="c-str">zappexagenda/</span> <span class="tag">SaaS</span></h3>
-            <p>Automated WhatsApp scheduling for small businesses such as clinics, barbershops and pet shops. Multi-tenant architecture isolated with Row-Level Security in PostgreSQL.</p>
-            <p class="c-com">TypeScript · AdonisJS · PostgreSQL · Redis · N8N · Evolution API</p>
+
+          <p class="grp c-com">// automation &amp; AI</p>
+          <article class="item proj" data-proj="esteira-de-agentes">
+            <h3><span class="c-str">agent-pipeline/</span> <span class="tag tag-on">in use</span></h3>
+            <p>CI/CD-style pipeline where AI agents carry out ERP report and dashboard work orders, with human review before production.</p>
+            <dl class="more kv">
+              <div><dt>problem</dt><dd>Report and dashboard work orders took days of manual, repetitive work.</dd></div>
+              <div><dt>solution</dt><dd>The agents read the work order, implement it in the staging environment and produce a report of the changes and the time spent. I review it, and production only gets the change once it is approved.</dd></div>
+              <div><dt>result</dt><dd>Dashboards: from 5 days on average to 1–2 days. Reports: from a full day to about 30 minutes.</dd></div>
+              <div><dt>stack</dt><dd>Claude Code · Claude · MCP Playwright · Maestri</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="esteira-de-agentes">details</button>
           </article>
-          <article class="item">
+          <article class="item proj" data-proj="openbot-ceo">
+            <h3><span class="c-str">openbot-ceo/</span> <span class="tag tag-on">in use</span></h3>
+            <p>A "CEO" agent that orchestrates my other AI agents: it creates and evaluates new bots and measures what each one returns.</p>
+            <dl class="more kv">
+              <div><dt>problem</dt><dd>With several agents for different tasks, it was hard to tell which ones paid off.</dd></div>
+              <div><dt>solution</dt><dd>An orchestrator agent that coordinates the others, creates and evaluates new bots and tracks token savings, performance and return for each one.</dd></div>
+              <div><dt>stack</dt><dd>OpenBot · Claude</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="openbot-ceo">details</button>
+          </article>
+          <article class="item proj" data-proj="benner-auditor">
+            <h3><span class="c-str">benner-auditor/</span> <span class="tag tag-on">in use</span></h3>
+            <p>Internal tool that automatically audits Benner ERP customizations across environments and diffs versions between runs.</p>
+            <dl class="more kv">
+              <div><dt>problem</dt><dd>Knowing what changed in each environment's customizations meant checking by hand, screen by screen.</dd></div>
+              <div><dt>solution</dt><dd>Logs into the environments, extracts tables, reports, pages and macros, stores each audit in date-versioned folders and diffs consecutive runs. Includes paginated XML extraction and decoding of hex-encoded (UTF-16LE) fields.</dd></div>
+              <div><dt>stack</dt><dd>TypeScript · Playwright · Node.js</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="benner-auditor">details</button>
+          </article>
+
+          <p class="grp c-com">// products &amp; systems</p>
+          <article class="item proj" data-proj="zappexagenda">
+            <h3><span class="c-str">zappexagenda/</span> <span class="tag tag-dev">in development</span> <span class="tag">SaaS</span></h3>
+            <p>Automated WhatsApp scheduling for small businesses such as clinics, barbershops and pet shops.</p>
+            <dl class="more kv">
+              <div><dt>problem</dt><dd>Small businesses lose time and customers booking appointments by hand over WhatsApp.</dd></div>
+              <div><dt>solution</dt><dd>Automated WhatsApp service that checks availability and books on its own. Multi-tenant architecture, with each business's data isolated by Row-Level Security in PostgreSQL.</dd></div>
+              <div><dt>stack</dt><dd>TypeScript · AdonisJS · PostgreSQL · Redis · N8N · Evolution API</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="zappexagenda">details</button>
+          </article>
+          <article class="item proj" data-proj="campo360">
             <h3><span class="c-str">campo360/</span> <span class="tag">Capstone</span></h3>
-            <p>Farm management for small producers, with an AdonisJS v6 backend and a React Native/Expo mobile app.</p>
-            <p class="c-com">TypeScript · AdonisJS · PostgreSQL · Redis · React Native</p>
+            <p>Farm management for small producers, with a backend and a mobile app.</p>
+            <dl class="more kv">
+              <div><dt>solution</dt><dd>AdonisJS v6 API and a React Native/Expo mobile app.</dd></div>
+              <div><dt>stack</dt><dd>TypeScript · AdonisJS · PostgreSQL · Redis · React Native</dd></div>
+              <div><dt>code</dt><dd><a href="https://github.com/Campo360/campo360-back_end" target="_blank" rel="noopener">Campo360/campo360-back_end</a><br /><a href="https://github.com/Campo360/campo360-front" target="_blank" rel="noopener">Campo360/campo360-front</a></dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="campo360">details</button>
           </article>
-          <article class="item">
-            <h3><span class="c-str">checkerly/</span> <span class="tag">Events</span></h3>
-            <p>Event check-in via QR code, attendee management and automatic PDF certificates.</p>
-            <p class="c-com">Java · Spring Boot · MongoDB · React · JWT</p>
+          <article class="item proj" data-proj="checkerly">
+            <h3><span class="c-str">checkerly/</span> <span class="tag">open source</span></h3>
+            <p>Event check-in via QR code, with attendee management and PDF certificates.</p>
+            <dl class="more kv">
+              <div><dt>solution</dt><dd>QR code check-in, attendee management and automatic PDF certificates, with JWT authentication.</dd></div>
+              <div><dt>stack</dt><dd>Java · Spring Boot · MongoDB · React · JWT</dd></div>
+              <div><dt>code</dt><dd><a href="https://github.com/LuScaAndrade/Checkerly-Back" target="_blank" rel="noopener">LuScaAndrade/Checkerly-Back</a><br /><a href="https://github.com/Pedro-Andre/Checkerly-FrontEnd" target="_blank" rel="noopener">Pedro-Andre/Checkerly-FrontEnd</a></dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="checkerly">details</button>
           </article>
-          <article class="item">
-            <h3><span class="c-str">freelance/</span> <span class="tag">Clients</span></h3>
-            <p>Landing pages in Next.js and Tailwind, forms integrated with Resend and webhooks sending data to Google Sheets.</p>
-            <p class="c-com">Next.js · TypeScript · Tailwind · Resend</p>
+
+          <p class="grp c-com">// freelance</p>
+          <article class="item proj" data-proj="freelance">
+            <h3><span class="c-str">freelance/</span> <span class="tag">clients</span></h3>
+            <p>Websites and automations for clients.</p>
+            <dl class="more kv">
+              <div><dt>solution</dt><dd>Landing pages in Next.js and Tailwind, forms integrated with Resend and webhooks sending data to Google Sheets.</dd></div>
+              <div><dt>stack</dt><dd>Next.js · TypeScript · Tailwind · Resend</dd></div>
+            </dl>
+            <button type="button" class="more-btn js-only" data-proj="freelance">details</button>
           </article>
         </section>
 
