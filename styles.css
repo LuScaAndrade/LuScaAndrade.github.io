@@ -16,8 +16,8 @@
 
 :root {
   color-scheme: light;
-  --desk: #000;       /* fundo da página */
-  --desk-ink: #c9d6ee;
+  --desk: #3a4250;    /* fundo da página no tema claro: grafite, menos duro que o preto */
+  --desk-ink: #c3cad6;
   --term: #f7f8f6;       /* janela */
   --bar: #eceee9;        /* barra de título / comandos */
   --ink: #1c2128;        /* títulos, nomes, comandos */
