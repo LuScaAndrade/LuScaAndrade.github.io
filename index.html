@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lucas Andrade Vitorino — Desenvolvedor back-end em Brasília. Integração de dados, automação de processos e APIs com Java/Spring Boot, TypeScript e SQL." />
+  <meta name="author" content="Lucas Andrade Vitorino" />
+  <meta property="og:title" content="Lucas Andrade Vitorino | Back-End Developer" />
+  <meta property="og:description" content="Integração de dados, automação de processos e APIs que aguentam produção." />
+  <meta property="og:type" content="website" />
+  <title>Lucas Andrade Vitorino | Back-End Developer</title>
+  <script>
+    (function (r) {
+      r.classList.add("js");
+      var h = (location.hash || "").slice(1).split("-"), ls = {};
+      try { ls.t = localStorage.getItem("tema"); ls.l = localStorage.getItem("idioma"); ls.m = localStorage.getItem("modo"); } catch (e) {}
+      if (ls.t) r.dataset.theme = ls.t;
+      var lang = h.indexOf("en") > -1 ? "en" : h.indexOf("pt") > -1 ? "pt" : ls.l || ((navigator.language || "pt").toLowerCase().indexOf("pt") === 0 ? "pt" : "en");
+      var mode = h.indexOf("site") > -1 ? "site" : h.indexOf("terminal") > -1 ? "terminal" : ls.m || "terminal";
+      r.dataset.lang = lang; r.dataset.mode = mode; r.lang = lang === "en" ? "en" : "pt-BR";
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232B54A0'/><text x='18' y='66' font-family='monospace' font-weight='700' font-size='46' fill='%23fff'>&gt;_</text></svg>" />
+</head>
+<body>
+  <div class="window" id="window">
+    <div class="titlebar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="title" aria-hidden="true">lucas@portfolio: ~</span>
+      <div class="tb-actions js-only">
+        <button type="button" class="tb-btn lang-btn" data-action="lang" data-i18n-aria="langAria"><span data-l="pt">PT</span><span class="sep">/</span><span data-l="en">EN</span></button>
+        <button type="button" class="tb-btn" data-action="site" data-i18n="toSite">modo site</button>
+      </div>
+    </div>
+
+    <main class="screen" id="screen">
+      <!-- Sem JavaScript, este conteúdo aparece como um currículo corrido.
+           Com JavaScript, cada <section data-cmd> vira a saída de um comando. -->
+      <div class="log" id="log" role="log" aria-live="polite">
+
+        <section data-cmd="whoami" data-lang="pt" class="out out-whoami">
+          <h1 class="banner">Lucas Andrade<br />Vitorino</h1>
+          <p class="role"><span class="c-acc">desenvolvedor back-end</span> <span class="c-com">·</span> Brasília, DF</p>
+          <p class="tagline">Conecto bancos, ERPs e APIs, e automatizo o que ainda é feito à mão.</p>
+        </section>
+
+        <section data-cmd="sobre" data-lang="pt" class="out">
+          <h2 class="h"><span class="c-com">#</span> sobre</h2>
+          <p>Sou formado em Análise e Desenvolvimento de Sistemas pela UNICEPLAC. Meu dia a dia é integração de dados, automação de processos e sistemas que resolvem o problema de ponta a ponta.</p>
+          <p>Trabalho principalmente com Java/Spring Boot, TypeScript, AdonisJS e bancos relacionais e NoSQL. Fora do expediente, desenvolvo projetos próprios e freelances: automação via WhatsApp, aplicações web e ferramentas internas.</p>
+          <p class="c-com">// português nativo · inglês avançado</p>
+        </section>
+
+        <section data-cmd="stack" data-lang="pt" class="out">
+          <h2 class="h"><span class="c-com">#</span> stack.json</h2>
+<pre class="json">{
+<span class="jl">  <span class="c-key">"backend"</span>:     [<span class="c-str">"Java"</span>, <span class="c-str">"Spring Boot"</span>, <span class="c-str">"TypeScript"</span>, <span class="c-str">"AdonisJS"</span>, <span class="c-str">"REST"</span>],</span><span class="jl">  <span class="c-key">"dados"</span>:       [<span class="c-str">"SQL Server"</span>, <span class="c-str">"PostgreSQL"</span>, <span class="c-str">"MongoDB"</span>, <span class="c-str">"Redis"</span>],</span><span class="jl">  <span class="c-key">"automacao"</span>:   [<span class="c-str">"Python"</span>, <span class="c-str">"Playwright"</span>, <span class="c-str">"N8N"</span>, <span class="c-str">"VBScript"</span>],</span><span class="jl">  <span class="c-key">"web"</span>:         [<span class="c-str">"Next.js"</span>, <span class="c-str">"React"</span>, <span class="c-str">"React Native"</span>, <span class="c-str">"Tailwind"</span>],</span><span class="jl">  <span class="c-key">"ferramentas"</span>: [<span class="c-str">"Git"</span>, <span class="c-str">"Docker"</span>, <span class="c-str">"ERP Benner"</span>, <span class="c-str">"Stimulsoft"</span>, <span class="c-str">"Evolution API"</span>]</span>}</pre>
+        </section>
+
+        <section data-cmd="experiencia" data-lang="pt" class="out">
+          <h2 class="h"><span class="c-com">#</span> experiência</h2>
+          <article class="item">
+            <h3><span class="c-acc">Desenvolvedor Back-End</span> <span class="c-com">@</span> Zahi Solution</h3>
+            <p class="c-com">// 02/2026 — atual</p>
+            <ul class="dash">
+              <li>Integração de dados e scripts sobre o ERP Benner WES/RH para vários clientes, com consultas SQL complexas de folha, agregações e 13º salário.</li>
+              <li>Criação e manutenção de relatórios Stimulsoft: certificados, layouts e reconstrução de relatórios a partir de planilhas.</li>
+              <li>Debug e manutenção de macros VBScript de folha de pagamento e geração de arquivos CNAB 240.</li>
+              <li>Automação em Python para importar dados históricos (2008–2024) direto no SQL Server, eliminando um processo manual.</li>
+              <li>Ferramenta interna em TypeScript/Playwright que audita instâncias Benner automaticamente, com extração e diff entre clientes.</li>
+            </ul>
+          </article>
+          <article class="item">
+            <h3><span class="c-acc">Analista de Sistemas Júnior</span> <span class="c-com">@</span> Grupo Voetur / VTCLog</h3>
+            <p class="c-com">// 02/2025 — 02/2026 · foco em back-end</p>
+            <ul class="dash">
+              <li>Projeto, implementação e otimização de APIs REST para persistência e gestão de dados em sistemas legados.</li>
+              <li>Camadas de validação, normalização de payloads JSON/XML e redução de latência na comunicação com o banco.</li>
+              <li>Testes funcionais e de integridade de dados para evitar regressões.</li>
+              <li>Interfaces internas em React, HTML, CSS e JavaScript.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section data-cmd="projetos" data-lang="pt" class="out">
+          <h2 class="h"><span class="c-com">#</span> projetos/</h2>
+          <article class="item">
+            <h3><span class="c-str">zappexagenda/</span> <span class="tag">SaaS</span></h3>
+            <p>Agendamento automático pelo WhatsApp para pequenos negócios, como clínicas, barbearias e pet shops. Arquitetura multi-tenant com isolamento por Row-Level Security no PostgreSQL.</p>
+            <p class="c-com">TypeScript · AdonisJS · PostgreSQL · Redis · N8N · Evolution API</p>
+          </article>
+          <article class="item">
+            <h3><span class="c-str">campo360/</span> <span class="tag">TCC</span></h3>
+            <p>Gestão rural para pequenos produtores, com backend em AdonisJS v6 e aplicativo mobile em React Native/Expo.</p>
+            <p class="c-com">TypeScript · AdonisJS · PostgreSQL · Redis · React Native</p>
+          </article>
+          <article class="item">
+            <h3><span class="c-str">checkerly/</span> <span class="tag">Eventos</span></h3>
+            <p>Registro de presença em eventos por QR Code, gestão de participantes e emissão automática de certificados em PDF.</p>
+            <p class="c-com">Java · Spring Boot · MongoDB · React · JWT</p>
+          </article>
+          <article class="item">
+            <h3><span class="c-str">freelance/</span> <span class="tag">Clientes</span></h3>
+            <p>Landing pages em Next.js e Tailwind, formulários integrados com Resend e webhooks enviando dados para o Google Sheets.</p>
+            <p class="c-com">Next.js · TypeScript · Tailwind · Resend</p>
+          </article>
+        </section>
+
+        <section data-cmd="contato" data-lang="pt" class="out">
+          <h2 class="h"><span class="c-com">#</span> contato</h2>
+          <p>Precisa integrar sistemas, automatizar um processo ou colocar uma API de pé? Respondo rápido.</p>
+          <dl class="kv">
+            <div><dt>email</dt><dd><a href="mailto:Lucasavitorino1@gmail.com">Lucasavitorino1@gmail.com</a> <button class="mini js-only" type="button" data-copy="Lucasavitorino1@gmail.com">copiar</button></dd></div>
+            <div><dt>github</dt><dd><a href="https://github.com/LuScaAndrade" target="_blank" rel="noopener">github.com/LuScaAndrade</a></dd></div>
+            <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/lucas-andrade-vitorino/" target="_blank" rel="noopener">in/lucas-andrade-vitorino</a></dd></div>
+            <div><dt>telefone</dt><dd><a href="tel:+5561985160884">(61) 98516-0884</a></dd></div>
+            <div><dt>currículo</dt><dd><a href="curriculo/Lucas-Andrade-Vitorino-Curriculo.pdf" download>Lucas-Andrade-Vitorino-Curriculo.pdf</a> <span class="c-com">(PDF)</span></dd></div>
+          </dl>
+        </section>
+
+        <!-- ===================== ENGLISH ===================== -->
+        <section data-cmd="whoami" data-lang="en" class="out out-whoami" lang="en">
+          <h1 class="banner">Lucas Andrade<br />Vitorino</h1>
+          <p class="role"><span class="c-acc">back-end developer</span> <span class="c-com">·</span> Brasília, Brazil</p>
+          <p class="tagline">I connect databases, ERPs and APIs, and automate what is still done by hand.</p>
+        </section>
+
+        <section data-cmd="sobre" data-lang="en" class="out" lang="en">
+          <h2 class="h"><span class="c-com">#</span> about</h2>
+          <p>I hold a degree in Systems Analysis and Development from UNICEPLAC. My day-to-day is data integration, process automation and systems that solve the problem end to end.</p>
+          <p>I work mainly with Java/Spring Boot, TypeScript, AdonisJS and relational and NoSQL databases. Outside work, I build my own projects and freelance work: WhatsApp automation, web applications and internal tools.</p>
+          <p class="c-com">// Portuguese (native) · English (advanced)</p>
+        </section>
+
+        <section data-cmd="stack" data-lang="en" class="out" lang="en">
+          <h2 class="h"><span class="c-com">#</span> stack.json</h2>
+<pre class="json">{
+<span class="jl">  <span class="c-key">"backend"</span>:     [<span class="c-str">"Java"</span>, <span class="c-str">"Spring Boot"</span>, <span class="c-str">"TypeScript"</span>, <span class="c-str">"AdonisJS"</span>, <span class="c-str">"REST"</span>],</span><span class="jl">  <span class="c-key">"data"</span>:        [<span class="c-str">"SQL Server"</span>, <span class="c-str">"PostgreSQL"</span>, <span class="c-str">"MongoDB"</span>, <span class="c-str">"Redis"</span>],</span><span class="jl">  <span class="c-key">"automation"</span>:  [<span class="c-str">"Python"</span>, <span class="c-str">"Playwright"</span>, <span class="c-str">"N8N"</span>, <span class="c-str">"VBScript"</span>],</span><span class="jl">  <span class="c-key">"web"</span>:         [<span class="c-str">"Next.js"</span>, <span class="c-str">"React"</span>, <span class="c-str">"React Native"</span>, <span class="c-str">"Tailwind"</span>],</span><span class="jl">  <span class="c-key">"tools"</span>:       [<span class="c-str">"Git"</span>, <span class="c-str">"Docker"</span>, <span class="c-str">"ERP Benner"</span>, <span class="c-str">"Stimulsoft"</span>, <span class="c-str">"Evolution API"</span>]</span>}</pre>
+        </section>
+
+        <section data-cmd="experiencia" data-lang="en" class="out" lang="en">
+          <h2 class="h"><span class="c-com">#</span> experience</h2>
+          <article class="item">
+            <h3><span class="c-acc">Back-End Developer</span> <span class="c-com">@</span> Zahi Solution</h3>
+            <p class="c-com">// 02/2026 — present</p>
+            <ul class="dash">
+              <li>Data integration and scripting on the Benner WES/RH ERP for multiple clients, with complex payroll SQL queries, aggregations and 13th-salary calculations.</li>
+              <li>Building and maintaining Stimulsoft reports: certificates, layouts and rebuilding reports from spreadsheets.</li>
+              <li>Debugging and maintaining VBScript payroll macros and generating CNAB 240 bank files.</li>
+              <li>Python automation that imports historical data (2008–2024) straight into SQL Server, replacing a manual process.</li>
+              <li>Internal TypeScript/Playwright tool that audits Benner instances automatically, with extraction and diffs across clients.</li>
+            </ul>
+          </article>
+          <article class="item">
+            <h3><span class="c-acc">Junior Systems Analyst</span> <span class="c-com">@</span> Grupo Voetur / VTCLog</h3>
+            <p class="c-com">// 02/2025 — 02/2026 · back-end focus</p>
+            <ul class="dash">
+              <li>Designed, implemented and optimized REST APIs for data persistence and management in legacy systems.</li>
+              <li>Validation layers, JSON/XML payload normalization and lower latency in database communication.</li>
+              <li>Functional and data-integrity tests to prevent regressions.</li>
+              <li>Internal interfaces in React, HTML, CSS and JavaScript.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section data-cmd="projetos" data-lang="en" class="out" lang="en">
+          <h2 class="h"><span class="c-com">#</span> projects/</h2>
+          <article class="item">
+            <h3><span class="c-str">zappexagenda/</span> <span class="tag">SaaS</span></h3>
+            <p>Automated WhatsApp scheduling for small businesses such as clinics, barbershops and pet shops. Multi-tenant architecture isolated with Row-Level Security in PostgreSQL.</p>
+            <p class="c-com">TypeScript · AdonisJS · PostgreSQL · Redis · N8N · Evolution API</p>
+          </article>
+          <article class="item">
+            <h3><span class="c-str">campo360/</span> <span class="tag">Capstone</span></h3>
+            <p>Farm management for small producers, with an AdonisJS v6 backend and a React Native/Expo mobile app.</p>
+            <p class="c-com">TypeScript · AdonisJS · PostgreSQL · Redis · React Native</p>
+          </article>
+          <article class="item">
+            <h3><span class="c-str">checkerly/</span> <span class="tag">Events</span></h3>
+            <p>Event check-in via QR code, attendee management and automatic PDF certificates.</p>
+            <p class="c-com">Java · Spring Boot · MongoDB · React · JWT</p>
+          </article>
+          <article class="item">
+            <h3><span class="c-str">freelance/</span> <span class="tag">Clients</span></h3>
+            <p>Landing pages in Next.js and Tailwind, forms integrated with Resend and webhooks sending data to Google Sheets.</p>
+            <p class="c-com">Next.js · TypeScript · Tailwind · Resend</p>
+          </article>
+        </section>
+
+        <section data-cmd="contato" data-lang="en" class="out" lang="en">
+          <h2 class="h"><span class="c-com">#</span> contact</h2>
+          <p>Need to integrate systems, automate a process or get an API off the ground? I reply fast.</p>
+          <dl class="kv">
+            <div><dt>email</dt><dd><a href="mailto:Lucasavitorino1@gmail.com">Lucasavitorino1@gmail.com</a> <button class="mini js-only" type="button" data-copy="Lucasavitorino1@gmail.com">copy</button></dd></div>
+            <div><dt>github</dt><dd><a href="https://github.com/LuScaAndrade" target="_blank" rel="noopener">github.com/LuScaAndrade</a></dd></div>
+            <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/lucas-andrade-vitorino/" target="_blank" rel="noopener">in/lucas-andrade-vitorino</a></dd></div>
+            <div><dt>phone</dt><dd><a href="tel:+5561985160884">+55 61 98516-0884</a></dd></div>
+            <div><dt>resume</dt><dd><a href="curriculo/Lucas-Andrade-Vitorino-Resume.pdf" download>Lucas-Andrade-Vitorino-Resume.pdf</a> <span class="c-com">(PDF)</span></dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <form class="prompt js-only" id="prompt" autocomplete="off">
+        <label for="cmd" class="ps1"><span class="c-user">lucas@portfolio</span>:<span class="c-path">~</span>$</label>
+        <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" data-i18n-aria="promptAria" aria-label="Digite um comando" />
+      </form>
+    </main>
+
+    <nav class="chips js-only" data-i18n-aria="chipsAria" aria-label="Comandos">
+      <span class="sess" aria-hidden="true">[portfolio]</span>
+      <button type="button" data-run="sobre">sobre</button>
+      <button type="button" data-run="experiencia">experiencia</button>
+      <button type="button" data-run="projetos">projetos</button>
+      <button type="button" data-run="stack">stack</button>
+      <button type="button" data-run="contato">contato</button>
+      <button type="button" data-run="tudo">tudo</button>
+      <button type="button" data-run="ajuda">ajuda</button>
+      <button type="button" data-run="limpar">limpar</button>
+      <button type="button" data-run="curriculo" class="chip-cv" aria-label="baixar currículo em PDF">↓ curriculo.pdf</button>
+    </nav>
+  </div>
+
+  <p class="desk-note">© <span class="year">2026</span> Lucas Andrade Vitorino</p>
+
+  <!-- Modo site: página com rolagem; o conteúdo é montado pelo script a partir das mesmas seções -->
+  <div class="site js-only" id="site">
+    <header class="site-top">
+      <a href="#" class="site-brand" data-goto="top"><span class="c-user">lucas@portfolio</span>:<span class="c-path">~</span>$</a>
+      <nav class="site-nav" data-i18n-aria="navAria" aria-label="Seções">
+        <a href="#" data-goto="sobre" data-i18n="nav.sobre">sobre</a>
+        <a href="#" data-goto="experiencia" data-i18n="nav.experiencia">experiência</a>
+        <a href="#" data-goto="projetos" data-i18n="nav.projetos">projetos</a>
+        <a href="#" data-goto="stack" data-i18n="nav.stack">stack</a>
+        <a href="#" data-goto="contato" data-i18n="nav.contato">contato</a>
+      </nav>
+      <div class="site-actions">
+        <button type="button" class="tb-btn lang-btn" data-action="lang" data-i18n-aria="langAria"><span data-l="pt">PT</span><span class="sep">/</span><span data-l="en">EN</span></button>
+        <button type="button" class="tb-btn" data-action="terminal" data-i18n="toTerminal">&gt;_ terminal</button>
+        <button type="button" class="tb-btn tb-cv" data-action="cv" data-i18n="cvShort">↓ currículo</button>
+      </div>
+    </header>
+    <main class="site-main" id="siteMain"></main>
+    <footer class="site-foot">
+      <span>© <span class="year">2026</span> Lucas Andrade Vitorino</span>
+      <button type="button" class="run" data-action="terminal" data-i18n="footTerminal">ver como terminal</button>
+    </footer>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
