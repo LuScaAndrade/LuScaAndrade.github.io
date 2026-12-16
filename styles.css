@@ -327,8 +327,10 @@ html:not(.js) .log > section + section { margin-top: 32px; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 640px) {
+  /* no celular o terminal é a tela inteira; o fundo das bordas acompanha as barras */
+  html, body { background: var(--bar); }
   body { padding: 0; font-size: 14.5px; }
-  .js .window { height: 100dvh; border-radius: 0; }
+  .js .window { position: fixed; inset: 0; height: auto; border-radius: 0; }
   .window { box-shadow: none; }
   .title { font-size: 12px; }
   .desk-note { display: none; }
@@ -337,9 +339,25 @@ html:not(.js) .log > section + section { margin-top: 32px; }
   .kv > div { grid-template-columns: 1fr; gap: 0; }
   .kv > div + div { margin-top: 6px; }
   .prompt input { font-size: 16px; }
-  .chips { flex-wrap: wrap; gap: 0; padding: 2px 6px calc(2px + env(safe-area-inset-bottom)); }
+  /* barra de comandos: uma linha só, rolando para o lado; o currículo fica fixo à direita */
+  .chips {
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 0 0 env(safe-area-inset-bottom) 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
   .sess { display: none; }
-  .chips button { padding: 8px 5px; min-height: 38px; }
+  .chips button { flex: none; padding: 0 7px; min-height: 44px; }
+  .chips .chip-cv {
+    position: sticky;
+    right: 0;
+    margin-left: auto;
+    padding: 0 12px 0 22px;
+    background: linear-gradient(90deg, transparent, var(--bar) 18px);
+  }
   .json { font-size: 13px; }
   /* no celular, o JSON quebra com recuo curto em vez de alinhar na coluna do colchete */
   .json .jl { padding-left: 4ch; text-indent: -4ch; }
@@ -347,8 +365,6 @@ html:not(.js) .log > section + section { margin-top: 32px; }
   .tb-btn { padding: 10px 9px; font-size: 13px; }
 }
 @media (max-width: 360px) {
-  .chips { font-size: 12.5px; }
-  .chips button { padding: 8px 4px; }
   .banner { font-size: 28px; }
 }
 /* celular deitado: a janela ocupa a tela toda */
@@ -366,6 +382,7 @@ html:not(.js) .log > section + section { margin-top: 32px; }
 .site { display: none; }
 html.js[data-mode="site"] .window,
 html.js[data-mode="site"] .desk-note { display: none; }
+html.js[data-mode="site"] { background: var(--term); }
 html.js[data-mode="site"] body {
   display: block;
   height: auto;

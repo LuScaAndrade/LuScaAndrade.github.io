@@ -232,6 +232,7 @@
         (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
       const next = dark ? "light" : "dark";
       root.dataset.theme = next;
+      syncThemeColor();
       try { localStorage.setItem("tema", next); } catch (e) {}
       return html(`<p class="c-com">${t().theme(next === "dark")}</p>`);
     },
@@ -351,6 +352,13 @@
 
     if (ORDER.includes(name) || name === "tudo" || name === "ajuda") {
       chips.forEach((b) => b.setAttribute("aria-current", String(b.dataset.run === name)));
+      // no celular a barra rola para o lado: traz o comando ativo para a vista
+      const active = chips.find((b) => b.dataset.run === name);
+      const bar = active && active.parentElement;
+      if (bar && bar.scrollWidth > bar.clientWidth) {
+        const left = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2;
+        bar.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+      }
     }
 
     const line = echo(raw.trim());
@@ -684,6 +692,7 @@
     mode = next;
     root.dataset.mode = mode;
     saveState();
+    syncThemeColor();
     if (mode === "site") {
       if (siteBuiltFor !== lang) buildSite();
       window.scrollTo(0, 0);
@@ -736,8 +745,18 @@
     }
   });
 
+  // cor da barra do navegador no celular acompanha o terminal (ou a página, no modo site)
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function syncThemeColor() {
+    if (!themeMeta) return;
+    const v = getComputedStyle(root).getPropertyValue(mode === "site" ? "--term" : "--bar").trim();
+    if (v) themeMeta.setAttribute("content", v);
+  }
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor);
+
   // ---------- Início ----------
   applyStaticText();
+  syncThemeColor();
   if (mode === "site") buildSite();
   else bootTerminal();
 })();
