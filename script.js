@@ -807,8 +807,23 @@
     syncThemeColor();
     return next;
   }
+  // ícone da aba acompanha o tema: claro com ">_" escuro, escuro com ">_" claro
+  const favicon = document.getElementById("favicon");
+  const FAVICON = {
+    light: { bg: "eceee9", fg: "1c2128" },
+    dark: { bg: "1c2028", fg: "e2e5e9" },
+  };
+  function syncFavicon(theme) {
+    if (!favicon) return;
+    const c = FAVICON[theme];
+    favicon.href =
+      "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>" +
+      `<rect width='100' height='100' rx='20' fill='%23${c.bg}'/>` +
+      `<text x='18' y='66' font-family='monospace' font-weight='700' font-size='46' fill='%23${c.fg}'>&gt;_</text></svg>`;
+  }
   function syncThemeColor() {
     root.dataset.appearance = currentTheme();
+    syncFavicon(root.dataset.appearance);
     if (!themeMeta) return;
     const v = getComputedStyle(root).getPropertyValue(mode === "site" ? "--page" : "--bar").trim();
     if (v) themeMeta.setAttribute("content", v);
