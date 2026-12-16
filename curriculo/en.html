@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resume — Lucas Andrade Vitorino</title>
-  <!-- Fonte do PDF em inglês. Para atualizar: edite este arquivo, abra no
-       navegador, Ctrl+P > "Salvar como PDF" (A4, sem cabeçalhos/rodapés),
-       e salve por cima de Lucas-Andrade-Vitorino-Resume.pdf -->
+  <!-- PDF source. To update: edit this file, open it in Chrome, Ctrl+P > "Save as PDF" (A4, no headers or footers) and save over Lucas-Andrade-Vitorino-Resume.pdf -->
   <style>
     @font-face { font-family: "Martian Mono"; font-weight: 700; src: url("../fonts/martian-mono-latin-700-normal.woff2") format("woff2"); }
     @font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
@@ -14,9 +12,9 @@
     @font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
     @font-face { font-family: "IBM Plex Sans"; font-weight: 600; src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
 
-    @page { size: A4; margin: 13mm 15mm; }
+    @page { size: A4; margin: 14mm 16mm; }
 
-    :root { --ink: #1c2128; --com: #626a74; --rule: #d6d9d3; --acc: #2b54a0; }
+    :root { --ink: #1c2128; --com: #5f6670; --rule: #d9dcd6; --acc: #2b54a0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ul { list-style: none; }
     body {
@@ -29,152 +27,144 @@
     }
     @media screen {
       body { background: #e9ebe7; padding: 32px 16px; }
-      .sheet { max-width: 210mm; margin: 0 auto; background: #fff; padding: 13mm 15mm; box-shadow: 0 10px 30px -12px rgba(0,0,0,.3); }
+      .sheet { max-width: 210mm; margin: 0 auto; background: #fff; padding: 14mm 16mm; box-shadow: 0 10px 30px -12px rgba(0,0,0,.3); }
     }
     a { color: inherit; text-decoration: none; }
     .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
 
-    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 10px; border-bottom: 1.5pt solid var(--ink); }
-    h1 { font-family: "Martian Mono", monospace; font-weight: 700; font-size: 21pt; line-height: 1.05; letter-spacing: -0.04em; }
-    .role { margin-top: 5px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 9.5pt; color: var(--acc); }
-    .contacts { font-family: "IBM Plex Mono", monospace; font-size: 8.4pt; text-align: right; line-height: 1.55; white-space: nowrap; }
+    /* Cabeçalho: nome, cargo e contatos numa faixa */
+    header { padding-bottom: 12px; }
+    h1 { font-family: "Martian Mono", monospace; font-weight: 700; font-size: 21pt; line-height: 1.1; letter-spacing: -0.04em; }
+    .role { margin-top: 4px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 9.6pt; color: var(--acc); }
+    .contacts { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px 14px; font-family: "IBM Plex Mono", monospace; font-size: 8.3pt; color: var(--com); }
+    .contacts a { color: var(--ink); }
 
-    section { margin-top: 13px; }
-    h2 {
-      font-family: "IBM Plex Mono", monospace;
-      font-weight: 500;
-      font-size: 9pt;
-      color: var(--acc);
-      margin-bottom: 6px;
-    }
-    h2::before { content: "# "; color: var(--com); }
+    /* Seções: rótulo à esquerda, conteúdo à direita, sempre alinhados */
+    section { display: grid; grid-template-columns: 27mm 1fr; column-gap: 5mm; padding: 10px 0; border-top: 0.75pt solid var(--rule); }
+    h2 { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 8.6pt; color: var(--acc); padding-top: 1px; }
 
-    .summary { max-width: 165mm; }
-
-    .item + .item { margin-top: 9px; }
-    .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .item + .item { margin-top: 8px; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     h3 { font-size: 9.8pt; font-weight: 600; }
     h3 .at { font-weight: 400; color: var(--com); }
-    .date { font-family: "IBM Plex Mono", monospace; font-size: 8.3pt; color: var(--com); white-space: nowrap; }
+    .meta { font-family: "IBM Plex Mono", monospace; font-size: 8.2pt; color: var(--com); white-space: nowrap; }
     .dash { margin-top: 3px; }
     .dash li { position: relative; padding-left: 11px; }
-    .dash li + li { margin-top: 1.5px; }
+    .dash li + li { margin-top: 2px; }
     .dash li::before { content: "–"; position: absolute; left: 0; color: var(--com); }
-    .tech { margin-top: 2px; font-family: "IBM Plex Mono", monospace; font-size: 8.2pt; color: var(--com); }
+    .tech { margin-top: 1px; font-family: "IBM Plex Mono", monospace; font-size: 8.1pt; color: var(--com); }
 
-    .grid .item + .item { margin-top: 0; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; }
-    .kv > div { display: grid; grid-template-columns: 24mm 1fr; gap: 8px; }
-    .kv > div + div { margin-top: 2px; }
-    .kv dt { font-family: "IBM Plex Mono", monospace; font-size: 8.5pt; color: var(--com); padding-top: 0.5px; }
-
-    .cols { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 26px; }
+    .rows > div { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; }
+    .rows > div + div { margin-top: 2px; }
+    .rows dt { font-family: "IBM Plex Mono", monospace; font-size: 8.4pt; color: var(--com); padding-top: 0.5px; }
   </style>
 </head>
 <body>
   <div class="sheet">
     <header>
-      <div>
-        <h1>Lucas Andrade Vitorino</h1>
-        <p class="role">Back-End Developer · Brasília, Brazil</p>
-      </div>
+      <h1>Lucas Andrade Vitorino</h1>
+      <p class="role">Back-End Developer · Brasília, Brazil</p>
       <div class="contacts">
-        <a href="https://lucasvitorino.dev">lucasvitorino.dev</a><br />
-        <a href="mailto:Lucasavitorino1@gmail.com">Lucasavitorino1@gmail.com</a><br />
-        <a href="tel:+5561985160884">+55 61 98516-0884</a><br />
-        <a href="https://github.com/LuScaAndrade">github.com/LuScaAndrade</a><br />
+        <a href="https://lucasvitorino.dev">lucasvitorino.dev</a>
+        <a href="mailto:Lucasavitorino1@gmail.com">Lucasavitorino1@gmail.com</a>
+        <a href="tel:+5561985160884">+55 61 98516-0884</a>
+        <a href="https://github.com/LuScaAndrade">github.com/LuScaAndrade</a>
         <a href="https://www.linkedin.com/in/lucas-andrade-vitorino/">linkedin.com/in/lucas-andrade-vitorino</a>
       </div>
     </header>
 
     <section>
       <h2>summary</h2>
-      <p class="summary">
-        Back-end developer focused on data integration, process automation and APIs.
-        I work mainly with Java/Spring Boot, TypeScript, AdonisJS and relational and NoSQL databases,
-        building systems that solve the problem end to end.
-      </p>
+      <p>Back-end developer focused on data integration, process automation and APIs, with Java/Spring Boot, TypeScript and SQL and NoSQL databases. I use AI agents to speed up delivery, always with human review.</p>
     </section>
 
     <section>
       <h2>experience</h2>
-      <div class="item">
-        <div class="item-head">
-          <h3>Back-End Developer <span class="at">· Zahi Solution</span></h3>
-          <span class="date">02/2026 — present</span>
+      <div>
+        <div class="item">
+          <div class="head">
+            <h3>Back-End Developer <span class="at">· Zahi Solution</span></h3>
+            <span class="meta">02/2026 — present</span>
+          </div>
+          <ul class="dash">
+            <li>AI agent pipeline that carries out work orders in staging, with human review: dashboards from 5 days on average to 1–2 days; reports from a full day to about 30 minutes.</li>
+            <li>Data integration and complex payroll SQL (aggregations, 13th salary) on the Benner WES/RH ERP for multiple clients.</li>
+            <li>Stimulsoft reports and VBScript payroll macros, including CNAB 240 bank file generation.</li>
+            <li>Python automation that imports historical data straight into SQL Server for any period, replacing a manual process.</li>
+            <li>TypeScript/Playwright tool that audits Benner instances and diffs customizations across clients.</li>
+          </ul>
         </div>
-        <ul class="dash">
-          <li>Data integration and scripting on the Benner WES/RH ERP for multiple clients, with complex payroll SQL queries, aggregations and 13th-salary calculations.</li>
-          <li>Building and maintaining Stimulsoft reports: certificates, layouts and rebuilding reports from spreadsheets.</li>
-          <li>Debugging and maintaining VBScript payroll macros and generating CNAB 240 bank files.</li>
-          <li>Python automation that imports historical data (2008–2024) straight into SQL Server, replacing a manual process.</li>
-          <li>Internal TypeScript/Playwright tool that audits Benner instances automatically, with extraction and diffs across clients.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <div class="item-head">
-          <h3>Junior Systems Analyst, back-end focus <span class="at">· Grupo Voetur / VTCLog</span></h3>
-          <span class="date">02/2025 — 02/2026</span>
+        <div class="item">
+          <div class="head">
+            <h3>Junior Systems Analyst <span class="at">· Grupo Voetur / VTCLog</span></h3>
+            <span class="meta">02/2025 — 02/2026</span>
+          </div>
+          <ul class="dash">
+            <li>REST APIs for data persistence and management in legacy systems.</li>
+            <li>JSON/XML payload validation and normalization, with lower database latency.</li>
+            <li>Functional and data-integrity tests; internal interfaces in React.</li>
+          </ul>
         </div>
-        <ul class="dash">
-          <li>Designed, implemented and optimized REST APIs for data persistence and management in legacy systems.</li>
-          <li>Validation layers, JSON/XML payload normalization and lower latency in database communication.</li>
-          <li>Functional and data-integrity tests to prevent regressions.</li>
-          <li>Internal interfaces in React, HTML, CSS and JavaScript.</li>
-        </ul>
       </div>
     </section>
 
     <section>
       <h2>projects</h2>
-      <div class="grid">
+      <div>
         <div class="item">
-          <div class="item-head"><h3>ZappexAgenda</h3><span class="date">SaaS</span></div>
-          <p>Automated WhatsApp scheduling for small businesses. Multi-tenant with Row-Level Security in PostgreSQL.</p>
+          <div class="head">
+            <h3>ZappexAgenda</h3>
+            <span class="meta">SaaS · in development</span>
+          </div>
+          <p>Automated WhatsApp scheduling for small businesses; multi-tenant with Row-Level Security.</p>
           <p class="tech">TypeScript · AdonisJS · PostgreSQL · Redis · N8N · Evolution API</p>
         </div>
         <div class="item">
-          <div class="item-head"><h3>Campo360</h3><span class="date">Capstone</span></div>
-          <p>Farm management for small producers, with an AdonisJS v6 backend and a React Native/Expo mobile app.</p>
+          <div class="head">
+            <h3>Campo360</h3>
+            <span class="meta">capstone</span>
+          </div>
+          <p>Farm management for small producers: AdonisJS API and a React Native mobile app.</p>
           <p class="tech">TypeScript · AdonisJS · PostgreSQL · Redis · React Native</p>
         </div>
         <div class="item">
-          <div class="item-head"><h3>Checkerly</h3><span class="date">Events</span></div>
-          <p>Event check-in via QR code, attendee management and automatic PDF certificates.</p>
+          <div class="head">
+            <h3>Checkerly</h3>
+            <span class="meta">open source</span>
+          </div>
+          <p>Event check-in via QR code with automatic PDF certificates.</p>
           <p class="tech">Java · Spring Boot · MongoDB · React · JWT</p>
         </div>
         <div class="item">
-          <div class="item-head"><h3>Websites and automations</h3><span class="date">Freelance</span></div>
-          <p>Landing pages in Next.js and Tailwind, forms with Resend and webhooks to Google Sheets.</p>
+          <div class="head">
+            <h3>Websites and automations</h3>
+            <span class="meta">freelance</span>
+          </div>
+          <p>Landing pages in Next.js and Tailwind, with forms and webhooks to Google Sheets.</p>
           <p class="tech">Next.js · TypeScript · Tailwind · Resend</p>
         </div>
       </div>
     </section>
 
-    <div class="cols">
-      <section>
-        <h2>stack</h2>
-        <dl class="kv">
-          <div><dt>backend</dt><dd>Java, Spring Boot, TypeScript, AdonisJS, APIs REST</dd></div>
+    <section>
+      <h2>stack</h2>
+      <dl class="rows">
+          <div><dt>backend</dt><dd>Java, Spring Boot, TypeScript, AdonisJS, REST APIs</dd></div>
           <div><dt>data</dt><dd>SQL Server, PostgreSQL, MongoDB, Redis</dd></div>
-          <div><dt>automation</dt><dd>Python, Playwright, N8N, VBScript</dd></div>
+          <div><dt>automation & AI</dt><dd>Python, Playwright, N8N, VBScript, Claude Code, MCP</dd></div>
           <div><dt>web</dt><dd>Next.js, React, React Native, Tailwind</dd></div>
           <div><dt>tools</dt><dd>Git, Docker, ERP Benner, Stimulsoft, Evolution API</dd></div>
-        </dl>
-      </section>
-      <section>
-        <h2>education</h2>
-        <dl class="kv">
-          <div><dt>postgrad</dt><dd>Java Applied Engineering (Java Elite) · UniPDS · in progress</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>education</h2>
+      <dl class="rows">
+          <div><dt>postgraduate</dt><dd>Java Applied Engineering (Java Elite) · UniPDS · in progress</dd></div>
           <div><dt>degree</dt><dd>Systems Analysis and Development · UNICEPLAC</dd></div>
-        </dl>
-        <h2 style="margin-top: 12px">languages</h2>
-        <dl class="kv">
-          <div><dt>portuguese</dt><dd>native</dd></div>
-          <div><dt>english</dt><dd>advanced</dd></div>
-        </dl>
-      </section>
-    </div>
+          <div><dt>languages</dt><dd>Portuguese (native) · English (advanced)</dd></div>
+      </dl>
+    </section>
   </div>
 </body>
 </html>
