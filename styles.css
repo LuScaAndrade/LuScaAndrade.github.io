@@ -285,6 +285,7 @@ html[data-lang="en"] .lang-btn [data-l="en"] { color: var(--ink); font-weight: 6
 .chips {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 2px 4px;
   padding: 4px clamp(10px, 2vw, 18px);
@@ -294,6 +295,7 @@ html[data-lang="en"] .lang-btn [data-l="en"] { color: var(--ink); font-weight: 6
 }
 .sess { color: var(--com); margin-right: 10px; }
 .chips button {
+  white-space: nowrap;
   font: inherit;
   color: var(--com);
   background: none;
@@ -304,9 +306,12 @@ html[data-lang="en"] .lang-btn [data-l="en"] { color: var(--ink); font-weight: 6
 }
 .chips button:hover { color: var(--ink); }
 .chips button[aria-current="true"] { color: var(--ink); font-weight: 500; }
-.chips button[aria-current="true"]::after { content: "*"; color: var(--user); }
+/* o "*" sempre ocupa espaço (invisível), para os itens não pularem de linha */
+.chips button[data-run]:not(.chip-cv)::after { content: "*"; color: transparent; }
+.chips button[aria-current="true"]::after { color: var(--user); }
 .chips button:disabled { cursor: progress; }
 .chips .chip-cv { margin-left: auto; color: var(--user); }
+.lbl-short { display: none; }
 .chips .chip-cv:hover { color: var(--user); text-decoration: underline; text-underline-offset: 3px; }
 
 .desk-note {
@@ -332,10 +337,26 @@ html:not(.js) .log > section + section { margin-top: 32px; }
   .kv > div { grid-template-columns: 1fr; gap: 0; }
   .kv > div + div { margin-top: 6px; }
   .prompt input { font-size: 16px; }
-  .chips { flex-wrap: wrap; gap: 0 2px; padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
+  .chips { flex-wrap: wrap; gap: 0; padding: 2px 6px calc(2px + env(safe-area-inset-bottom)); }
   .sess { display: none; }
-  .chips button { padding: 8px 6px; min-height: 36px; }
+  .chips button { padding: 8px 5px; min-height: 38px; }
   .json { font-size: 13px; }
+  /* no celular, o JSON quebra com recuo curto em vez de alinhar na coluna do colchete */
+  .json .jl { padding-left: 4ch; text-indent: -4ch; }
+  .titlebar { height: 44px; padding: 0 6px 0 12px; }
+  .tb-btn { padding: 10px 9px; font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .chips { font-size: 12.5px; }
+  .chips button { padding: 8px 4px; }
+  .banner { font-size: 28px; }
+}
+/* celular deitado: a janela ocupa a tela toda */
+@media (max-height: 500px) and (orientation: landscape) {
+  body { padding: 0; }
+  .js .window { height: 100dvh; border-radius: 0; box-shadow: none; }
+  .desk-note { display: none; }
+  .titlebar { height: 36px; }
 }
 
 
@@ -444,8 +465,14 @@ html.scrolled .scroll-hint { opacity: 0; }
 
 @media (max-width: 860px) {
   .site-nav { display: none; }
+  .sess { display: none; }
+  .lbl-long { display: none; }
+  .lbl-short { display: inline; }
 }
 @media (max-width: 520px) {
+  /* no celular o topo não ocupa a tela inteira: o conteúdo começa logo abaixo */
+  .s-hero { min-height: 0; padding-top: 40px; padding-bottom: 16px; }
+  .scroll-hint { margin-top: 28px; }
   .site-top { gap: 8px; padding-inline: 10px; }
   .site-brand { display: none; }
   .site-actions { margin-left: 0; width: 100%; justify-content: space-between; }

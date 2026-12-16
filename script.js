@@ -44,6 +44,7 @@
       "nav.stack": "stack", "nav.contato": "contato",
       cmd: {},
       cvChip: "↓ curriculo.pdf",
+      cvChipShort: "↓ cv.pdf",
       help: [
         ["sobre", "quem sou eu"],
         ["experiencia", "onde trabalhei"],
@@ -100,6 +101,7 @@
         data: "date", historico: "history", sair: "exit",
       },
       cvChip: "↓ resume.pdf",
+      cvChipShort: "↓ cv.pdf",
       help: [
         ["sobre", "who I am"],
         ["experiencia", "where I've worked"],
@@ -168,7 +170,14 @@
     document.title = t().title;
     $$("[data-i18n]").forEach((el) => (el.textContent = t()[el.dataset.i18n]));
     $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t()[el.dataset.i18nAria]));
-    chips.forEach((b) => (b.textContent = b.dataset.run === "curriculo" ? t().cvChip : L(b.dataset.run)));
+    chips.forEach((b) => {
+      if (b.dataset.run === "curriculo") {
+        // rótulo curto no celular, para a barra caber em duas linhas
+        b.innerHTML = `<span class="lbl-long">${t().cvChip}</span><span class="lbl-short">${t().cvChipShort}</span>`;
+      } else {
+        b.textContent = L(b.dataset.run);
+      }
+    });
   }
 
   function saveState() {
