@@ -18,7 +18,7 @@
   color-scheme: light;
   --desk: #d6d9d3;    /* fundo em volta da janela do terminal: cinza-claro */
   --desk-ink: #4a515b;
-  --page: #d6d9d3;    /* fundo do modo site: o mesmo cinza-claro */
+  --page: #eceee9;    /* fundo do modo site: cinza mais claro, do mesmo tom (sem moldura, o cinza da mesa apagava a página) */
   --term: #f7f8f6;       /* janela */
   --bar: #eceee9;        /* barra de título / comandos */
   --ink: #1c2128;        /* títulos, nomes, comandos */
