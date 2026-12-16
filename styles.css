@@ -16,18 +16,19 @@
 
 :root {
   color-scheme: light;
-  --desk: #3a4250;    /* fundo da página no tema claro: grafite, menos duro que o preto */
-  --desk-ink: #c3cad6;
+  --desk: #d6d9d3;    /* fundo em volta da janela do terminal: cinza-claro */
+  --desk-ink: #4a515b;
+  --page: #d6d9d3;    /* fundo do modo site: o mesmo cinza-claro */
   --term: #f7f8f6;       /* janela */
   --bar: #eceee9;        /* barra de título / comandos */
   --ink: #1c2128;        /* títulos, nomes, comandos */
   --text: #262c33;       /* texto corrido (13:1) — tons escuros porque a fonte mono fica fina no Windows */
-  --label: #555c66;      /* rótulos (problema, solução…) (6.3:1) */
-  --com: #555c66;        /* comentários, datas (6.3:1) */
+  --label: #4a515b;      /* rótulos (problema, solução…) — 5.6:1 no cinza do site */
+  --com: #4a515b;        /* comentários, datas */
   --rule: #dadcd6;
-  --user: #2b54a0;       /* prompt (6.9:1) */
-  --path: #0b6b58;       /* caminho, tags (6:1) */
-  --str: #a2440f;        /* strings, nomes de projeto (5.9:1) */
+  --user: #244a90;       /* prompt — 6:1 no cinza do site */
+  --path: #095e4d;       /* caminho, tags — 5.4:1 */
+  --str: #923d0c;        /* strings, nomes de projeto — 5.1:1 */
   --sel: rgba(43, 84, 160, 0.18);
 
   --display: "Martian Mono", ui-monospace, Menlo, monospace;
@@ -40,6 +41,7 @@
     --desk: #000;
     --desk-ink: #7f93bd;
     --term: #15181e;
+    --page: #15181e;
     --bar: #1c2028;
     --ink: #e2e5e9;
     --text: #e2e5e9;
@@ -57,6 +59,7 @@
   --desk: #000;
   --desk-ink: #7f93bd;
   --term: #15181e;
+  --page: #15181e;
   --bar: #1c2028;
   --ink: #e2e5e9;
   --text: #e2e5e9;
@@ -427,13 +430,14 @@ html:not(.js) .log > section + section { margin-top: 32px; }
 .site { display: none; }
 html.js[data-mode="site"] .window,
 html.js[data-mode="site"] .desk-note { display: none; }
-html.js[data-mode="site"] { background: var(--term); }
+html.js[data-mode="site"] { background: var(--page); }
 html.js[data-mode="site"] body {
   display: block;
   height: auto;
   padding: 0;
-  background: var(--term);
+  background: var(--page);
 }
+html.js[data-mode="site"] .tb-btn:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
 html.js[data-mode="site"] .site { display: block; }
 
 .site-top {
@@ -444,7 +448,7 @@ html.js[data-mode="site"] .site { display: block; }
   align-items: center;
   gap: 24px;
   padding: 10px clamp(16px, 4vw, 40px);
-  background: color-mix(in srgb, var(--term) 90%, transparent);
+  background: color-mix(in srgb, var(--page) 90%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 13.5px;

@@ -810,7 +810,7 @@
   function syncThemeColor() {
     root.dataset.appearance = currentTheme();
     if (!themeMeta) return;
-    const v = getComputedStyle(root).getPropertyValue(mode === "site" ? "--term" : "--bar").trim();
+    const v = getComputedStyle(root).getPropertyValue(mode === "site" ? "--page" : "--bar").trim();
     if (v) themeMeta.setAttribute("content", v);
   }
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor);
