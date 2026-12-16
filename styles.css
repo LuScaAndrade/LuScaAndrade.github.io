@@ -20,8 +20,10 @@
   --desk-ink: #c9d6ee;
   --term: #f7f8f6;       /* janela */
   --bar: #eceee9;        /* barra de título / comandos */
-  --ink: #1c2128;
-  --com: #737b85;        /* comentários, datas */
+  --ink: #1c2128;        /* títulos, nomes, comandos */
+  --text: #3d444d;       /* texto corrido: mais leve que o --ink para a fonte mono não pesar */
+  --label: #697079;      /* rótulos (problema, solução…) */
+  --com: #697079;        /* comentários, datas */
   --rule: #dadcd6;
   --user: #2b54a0;       /* prompt */
   --path: #0e7c66;       /* caminho, chaves */
@@ -40,6 +42,8 @@
     --term: #15181e;
     --bar: #1c2028;
     --ink: #e2e5e9;
+    --text: #e2e5e9;
+    --label: #4fc1a4;
     --com: #7e8792;
     --rule: #2a2f38;
     --user: #86a9f0;
@@ -55,6 +59,8 @@
   --term: #15181e;
   --bar: #1c2028;
   --ink: #e2e5e9;
+  --text: #e2e5e9;
+  --label: #4fc1a4;
   --com: #7e8792;
   --rule: #2a2f38;
   --user: #86a9f0;
@@ -145,9 +151,17 @@ a:hover { color: var(--user); text-decoration-color: currentColor; }
   transition: color 0.15s, background 0.15s;
 }
 .tb-btn:hover { color: var(--ink); background: var(--rule); }
-.lang-btn .sep { margin: 0 4px; opacity: 0.5; }
+.lang-btn .sep, .theme-btn .sep { margin: 0 4px; opacity: 0.5; }
 html[data-lang="pt"] .lang-btn [data-l="pt"],
 html[data-lang="en"] .lang-btn [data-l="en"] { color: var(--ink); font-weight: 600; }
+/* tema: claro / escuro, com o ativo destacado como no PT / EN */
+.theme-btn { display: inline-flex; align-items: center; }
+.theme-btn [data-t] { display: inline-flex; align-items: center; gap: 5px; }
+.theme-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+html[data-appearance="light"] .theme-btn [data-t="light"],
+html[data-appearance="dark"] .theme-btn [data-t="dark"] { color: var(--ink); font-weight: 600; }
+html[data-appearance="light"] .theme-btn [data-t="light"] svg { stroke-width: 1.8; }
+html[data-appearance="dark"] .theme-btn [data-t="dark"] svg { fill: currentColor; }
 .tb-cv { color: var(--user); }
 .tb-cv:hover { color: var(--user); }
 
@@ -162,7 +176,8 @@ html[data-lang="en"] .lang-btn [data-l="en"] { color: var(--ink); font-weight: 6
 
 /* ---------- Saídas ---------- */
 .log > * + * { margin-top: 14px; }
-.out { max-width: 78ch; }
+.out { max-width: 78ch; color: var(--text); }
+.out h3, .out .banner, .out .role, .out b, .out strong { color: var(--ink); }
 .out > * + * { margin-top: 10px; }
 .out .item + .item { margin-top: 20px; }
 
@@ -208,7 +223,7 @@ html[data-lang="en"] .lang-btn [data-l="en"] { color: var(--ink); font-weight: 6
 }
 
 .kv > div { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 8px; }
-.kv dt { color: var(--path); }
+.kv dt { color: var(--label); }
 .kv dd { overflow-wrap: anywhere; }
 
 .c-com { color: var(--com); }
@@ -389,6 +404,9 @@ html:not(.js) .log > section + section { margin-top: 32px; }
   /* no celular, o JSON quebra com recuo curto em vez de alinhar na coluna do colchete */
   .json .jl { padding-left: 4ch; text-indent: -4ch; }
   .titlebar { height: 44px; padding: 0 6px 0 12px; }
+  /* no celular, só os ícones do tema, para a barra caber */
+  .theme-btn .tw { display: none; }
+  .theme-btn svg { width: 15px; height: 15px; }
   .tb-btn { padding: 10px 9px; font-size: 13px; }
 }
 @media (max-width: 360px) {

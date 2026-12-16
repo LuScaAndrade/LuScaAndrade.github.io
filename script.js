@@ -33,6 +33,9 @@
     pt: {
       title: "Lucas Andrade Vitorino - Desenvolvedor Back-End",
       langAria: "Mudar idioma para inglês",
+      themeAria: "Alternar entre tema claro e escuro",
+      themeLight: "claro",
+      themeDark: "escuro",
       toSite: "modo site",
       toTerminal: ">_ terminal",
       cvShort: "↓ currículo",
@@ -86,6 +89,9 @@
     en: {
       title: "Lucas Andrade Vitorino - Back-End Developer",
       langAria: "Mudar idioma para português",
+      themeAria: "Switch between light and dark theme",
+      themeLight: "light",
+      themeDark: "dark",
       toSite: "site view",
       toTerminal: ">_ terminal",
       cvShort: "↓ resume",
@@ -230,16 +236,7 @@
     },
     curriculo: () => downloadCv(),
     limpar: () => { log.textContent = ""; return null; },
-    tema: () => {
-      const dark =
-        root.dataset.theme === "dark" ||
-        (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      const next = dark ? "light" : "dark";
-      root.dataset.theme = next;
-      syncThemeColor();
-      try { localStorage.setItem("tema", next); } catch (e) {}
-      return html(`<p class="c-com">${t().theme(next === "dark")}</p>`);
-    },
+    tema: () => html(`<p class="c-com">${t().theme(toggleTheme() === "dark")}</p>`),
     lang: (args) => {
       const next = /^en/.test(args) ? "en" : /^pt/.test(args) ? "pt" : lang === "pt" ? "en" : "pt";
       setTimeout(() => setLang(next), 0);
@@ -761,6 +758,7 @@
     if (action) {
       const a = action.dataset.action;
       if (a === "lang") setLang(lang === "pt" ? "en" : "pt");
+      else if (a === "theme") toggleTheme();
       else if (a === "site") setMode("site");
       else if (a === "terminal") setMode("terminal");
       else if (a === "cv") startDownload();
@@ -797,7 +795,20 @@
 
   // cor da barra do navegador no celular acompanha o terminal (ou a página, no modo site)
   const themeMeta = document.querySelector('meta[name="theme-color"]');
+  // tema em uso agora (escolhido pela pessoa ou o do sistema), para o botão destacar o ativo
+  function currentTheme() {
+    if (root.dataset.theme) return root.dataset.theme;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function toggleTheme() {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("tema", next); } catch (e) {}
+    syncThemeColor();
+    return next;
+  }
   function syncThemeColor() {
+    root.dataset.appearance = currentTheme();
     if (!themeMeta) return;
     const v = getComputedStyle(root).getPropertyValue(mode === "site" ? "--term" : "--bar").trim();
     if (v) themeMeta.setAttribute("content", v);
