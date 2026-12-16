@@ -21,13 +21,13 @@
   --term: #f7f8f6;       /* janela */
   --bar: #eceee9;        /* barra de título / comandos */
   --ink: #1c2128;        /* títulos, nomes, comandos */
-  --text: #3d444d;       /* texto corrido: mais leve que o --ink para a fonte mono não pesar */
-  --label: #697079;      /* rótulos (problema, solução…) */
-  --com: #697079;        /* comentários, datas */
+  --text: #262c33;       /* texto corrido (13:1) — tons escuros porque a fonte mono fica fina no Windows */
+  --label: #555c66;      /* rótulos (problema, solução…) (6.3:1) */
+  --com: #555c66;        /* comentários, datas (6.3:1) */
   --rule: #dadcd6;
-  --user: #2b54a0;       /* prompt */
-  --path: #0e7c66;       /* caminho, chaves */
-  --str: #b8501a;        /* strings, nomes de projeto */
+  --user: #2b54a0;       /* prompt (6.9:1) */
+  --path: #0b6b58;       /* caminho, tags (6:1) */
+  --str: #a2440f;        /* strings, nomes de projeto (5.9:1) */
   --sel: rgba(43, 84, 160, 0.18);
 
   --display: "Martian Mono", ui-monospace, Menlo, monospace;
